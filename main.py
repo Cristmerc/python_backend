@@ -1,6 +1,8 @@
 from fastapi import FastAPI
+from client import Client
 
 app = FastAPI()
+
 
 @app.get("/")
 def home():
@@ -22,4 +24,8 @@ clients = [
 def get_clients():
     return clients
 
-@app.post()
+@app.post("/clients", status_code=201)
+def create_client(client: Client):
+
+    clients.append(client)
+    return client
