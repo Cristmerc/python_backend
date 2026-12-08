@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from client import Client
+from fastapi import HTTPException
 
 app = FastAPI()
 
@@ -27,5 +28,14 @@ def get_clients():
 @app.post("/clients", status_code=201)
 def create_client(client: Client):
 
-    clients.append(client)
+    clients.append(client.model_dump())
     return client
+
+@app.get("/clients/{id}")
+def show_client(id: int):
+    for client in clients:
+        
+        if client["id"] == id:
+            return client
+    raise HTTPException(status_code=404, detail="Client not found")
+
